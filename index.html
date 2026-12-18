@@ -32,6 +32,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .prog{margin-top:22px;display:flex;align-items:center;gap:14px;font-size:15px}
 .bar{flex:1;max-width:420px;height:8px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
 .bar i{display:block;height:100%;background:#fff;width:0}
+.bk{margin-top:16px;max-width:560px}
+.bk summary{font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bkp{padding:4px 0 8px}
+.bkp label{display:block;font-size:14px;margin:12px 0 6px;opacity:.92}
+.bkp .row{display:flex;gap:8px}
+.bkp input{flex:1;font:16px/1.2 "JetBrains Mono",Consolas,monospace;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);color:#fff}
+.bkp input::placeholder{color:rgba(255,255,255,.6)}
+.bkp button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:8px;border:0;background:#fff;color:#0b4f8a;font-weight:600;cursor:pointer}
+.bkp #bkmsg{margin:10px 0 0;font-size:15px;min-height:1.4em}
+.bkp .hint{font-size:14px;opacity:.85;margin:6px 0 0}
+.bkp .hint .bn{display:block}
 /* roadmap */
 .map{display:grid;gap:14px}
 .ph{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:8px 20px;align-items:center;border-top:1px solid var(--rule);padding-top:14px}
@@ -97,6 +108,17 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
    </div>
   </div>
   <div class="prog"><span id="pt">0 of 60 days done</span><div class="bar"><i id="pb"></i></div></div>
+  <details class="bk">
+   <summary>Backup / restore progress <span class="bn">· অগ্রগতি ব্যাকআপ / রিস্টোর</span></summary>
+   <div class="bkp">
+    <label for="bkcode">Your backup code <span class="bn">· আপনার ব্যাকআপ কোড</span></label>
+    <div class="row"><input id="bkcode" readonly spellcheck="false"><button id="bkcopy" type="button">Copy</button></div>
+    <label for="bkin">Paste a code to restore <span class="bn">· রিস্টোর করতে কোড পেস্ট করুন</span></label>
+    <div class="row"><input id="bkin" placeholder="CS60-..." autocomplete="off" spellcheck="false"><button id="bkgo" type="button">Restore</button></div>
+    <p id="bkmsg" role="status"></p>
+    <p class="hint">Save this code somewhere safe (notes, email to yourself). Restoring adds the days to what is already marked. <span class="bn">কোডটি নিরাপদ জায়গায় রাখুন (নোট, নিজেকে ইমেইল)। রিস্টোর করলে দিনগুলো আগের অগ্রগতির সঙ্গে যোগ হয়।</span></p>
+   </div>
+  </details>
  </div>
 </header>
 
@@ -175,7 +197,7 @@ const G={
 function renderMap(){
  $("map").innerHTML=PH.map(p=>{let c="";for(let d=p.d[0];d<=p.d[1];d++){const x=D[d-1];c+=`<button class="cell${done.has(d)?" done":""}${d===cur?" cur":""}" data-d="${d}" title="${x?esc(pick(x.title)):""}" aria-label="Day ${d}">${d}</button>`}
   return `<div class="ph"><div><b>${T({en:p.en,bn:p.bn})}</b><small>${pick(p.s)} · ${lang==="bn"?"দিন":"Days"} ${p.d[0]}–${p.d[1]}</small></div><div class="cells">${c}</div></div>`}).join("");
- const n=done.size;$("pt").textContent=lang==="bn"?`৬০ দিনের মধ্যে ${n.toLocaleString("bn-BD")} দিন সম্পন্ন`:`${n} of 60 days done`;$("pb").style.width=(n/60*100)+"%";
+ const n=done.size;$("pt").textContent=lang==="bn"?`৬০ দিনের মধ্যে ${n.toLocaleString("bn-BD")} দিন সম্পন্ন`:`${n} of 60 days done`;$("pb").style.width=(n/60*100)+"%";$("bkcode").value=enc();
  $("nav").innerHTML=PH.map(p=>`<p>${esc(pick(p))}</p>`+D.slice(p.d[0]-1,p.d[1]).map(x=>`<a href="#day-${x.n}" class="${x.n===cur?"on":""} ${done.has(x.n)?"done":""}"><span>${done.has(x.n)?"✓":x.n}</span>${esc(pick(x.title))}</a>`).join("")).join("");
 }
 function code(c){const h=esc(c).split("\n").map(l=>/^\s*#/.test(l)?`<span class="c">${l}</span>`:l).join("\n");return `<div class="cb"><button class="copy" data-copy>Copy</button><pre><code>${h}</code></pre></div>`}
@@ -192,6 +214,10 @@ function renderDay(){
  h+=`<div class="act">${cur>1?`<button id="prev">← ${lang==="bn"?"আগের দিন":"Previous day"}</button>`:""}<span class="sp"></span><button id="mark" class="${done.has(cur)?"":"pri"}">${done.has(cur)?(lang==="bn"?"সম্পন্ন ✓":"Completed ✓"):(lang==="bn"?"সম্পন্ন হিসেবে চিহ্নিত করুন":"Mark day complete")}</button>${cur<60?`<button id="next" class="pri">${lang==="bn"?"পরের দিন":"Next day"} →</button>`:""}</div>`;
  $("day").innerHTML=h;
 }
+/* backup code: completed days as a 60-bit mask in base 36, e.g. CS60-3F */
+function enc(){let m=0n;for(const d of done)m|=1n<<BigInt(d-1);return "CS60-"+m.toString(36).toUpperCase()}
+function dec(s){const m=String(s).trim().toUpperCase().replace(/\s+/g,"").match(/^CS60-([0-9A-Z]+)$/);if(!m)return null;let v=0n;for(const c of m[1])v=v*36n+BigInt(parseInt(c,36));const r=[];for(let i=0;i<60;i++)if((v>>BigInt(i))&1n)r.push(i+1);return r}
+function bkMsg(en,bn){$("bkmsg").textContent=lang==="bn"?bn:lang==="en"?en:en+" · "+bn}
 function save(){try{localStorage.setItem("cs-lang",lang);localStorage.setItem("cs-done",JSON.stringify([...done]))}catch(e){}}
 function render(){document.documentElement.dataset.lang=lang;document.documentElement.lang=lang==="bn"?"bn":"en";document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));document.querySelectorAll("header .bn,footer .bn").forEach(e=>e.style.display=lang==="en"?"none":"");renderMap();renderDay()}
 function go(d,scroll){cur=Math.min(60,Math.max(1,d));if(location.hash!=="#day-"+cur)history.replaceState(null,"","#day-"+cur);render();if(scroll)$("day").scrollIntoView({block:"start"})}
@@ -204,6 +230,9 @@ $("day").addEventListener("click",e=>{
  else if(t.id==="mark"){done.has(cur)?done.delete(cur):done.add(cur);save();render()}
  else if(t.hasAttribute("data-copy")){navigator.clipboard?.writeText(t.nextElementSibling.textContent).then(()=>{t.textContent="Copied";setTimeout(()=>t.textContent="Copy",1500)}).catch(()=>{t.textContent="Select and copy"})}
 });
+$("bkcopy").addEventListener("click",()=>{const el=$("bkcode"),ok=()=>bkMsg("Code copied.","কোড কপি হয়েছে।"),no=()=>{el.select();bkMsg("Select the code and copy it.","কোডটি সিলেক্ট করে কপি করুন।")};try{navigator.clipboard?navigator.clipboard.writeText(el.value).then(ok,no):no()}catch(e){no()}});
+$("bkgo").addEventListener("click",()=>{const r=dec($("bkin").value);if(!r){bkMsg("That code is not valid. It should look like CS60-3F.","কোডটি সঠিক নয়। এটি CS60-3F-এর মতো হওয়া উচিত।");return}const before=done.size;r.forEach(d=>done.add(d));save();render();$("bkin").value="";const added=done.size-before;bkMsg(`Restored. ${added} day(s) added, ${done.size} of 60 done.`,`রিস্টোর হয়েছে। ${added}টি দিন যোগ হয়েছে, ৬০-এর মধ্যে ${done.size}টি সম্পন্ন।`)});
+$("bkin").addEventListener("keydown",e=>{if(e.key==="Enter")$("bkgo").click()});
 addEventListener("hashchange",()=>{const d=fromHash();if(d!==cur)go(d,true)});
 addEventListener("claude:export",e=>e.detail.setRows("#day",D.map(x=>({Day:x.n,Title:x.title.en,"শিরোনাম":x.title.bn,Goal:x.goal.en,Lab:x.lab.en.replace(/<[^>]+>/g,""),Completed:done.has(x.n)?"Yes":"No"}))));
 cur=fromHash();render();
