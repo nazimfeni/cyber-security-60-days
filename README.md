@@ -8,6 +8,13 @@ Each day has key ideas, a diagram, commands to try, a hands-on lab task and a sh
 
 **▶ Live site · লাইভ সাইট: https://nazimfeni.github.io/cyber-security-60-days/**
 
+## Table of contents · সূচিপত্র
+
+- [Syllabus · সিলেবাস](#syllabus--সিলেবাস)
+- [Use it · ব্যবহার](#use-it--ব্যবহার)
+- [Edit the content · কনটেন্ট সম্পাদনা](#edit-the-content--কনটেন্ট-সম্পাদনা)
+- [Legal · আইনি সতর্কতা](#legal--আইনি-সতর্কতা)
+
 ## Syllabus · সিলেবাস
 
 | Phase | Days | Topics |
@@ -33,7 +40,8 @@ Open `index.html` in a browser, or visit the GitHub Pages site. Switch language 
 
 ## Edit the content · কনটেন্ট সম্পাদনা
 
-Lessons live in `days1.js` (days 1–10), `days2.js` (11–20) and `days3.js` (21–30).
+Lessons live in six files, ten days each: `days1.js` (1–10), `days2.js` (11–20),
+`days3.js` (21–30), `days4.js` (31–40), `days5.js` (41–50) and `days6.js` (51–60).
 Each day is one object with `en` and `bn` text for every field.
 
 ## Legal · আইনি সতর্কতা
