@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="both">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber security in 30 days</title>
+<meta name="claude:search" content="A 30-day cyber security course from beginner to advanced, written in English and Bangla side by side. Each day has a lesson, a labelled diagram, commands to try in a safe lab, a hands-on task and a short quiz. A clickable roadmap tracks finished days, like a study planner or bootcamp syllabus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+Bengali:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e7e9ee);--mut:light-dark(#545b68,#9aa3b2);--red:light-dark(#c1121f,#ff5c66);--blue:light-dark(#0b4f8a,#72b4ef);--pan:light-dark(#f3f6fa,#171c24);--rule:light-dark(#d9dee6,#2a313d);--code:light-dark(#0f1a2b,#0a0d12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,"Noto Serif Bengali",Georgia,serif;overflow-x:clip}
+.bn,.bnt{font-family:"Noto Serif Bengali",Literata,serif}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:20px}
+h1,h2,h3{line-height:1.08;font-weight:600;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.6vw,40px)}
+h3{font-size:20px;margin:30px 0 10px}
+header{background:var(--blue);color:#fff}
+:root:not([data-theme=light]) header{background:light-dark(#0b4f8a,#0c2a47)}
+header p{max-width:62ch;margin:12px 0 0;opacity:.92}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.55);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;background:none;color:#fff;border:0;padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#0b4f8a;font-weight:600}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prog{margin-top:22px;display:flex;align-items:center;gap:14px;font-size:15px}
+.bar{flex:1;max-width:420px;height:8px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0}
+/* roadmap */
+.map{display:grid;gap:14px}
+.ph{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:8px 20px;align-items:center;border-top:1px solid var(--rule);padding-top:14px}
+.ph b{display:block;font-size:17px}.ph small{color:var(--mut);font-size:14px;display:block}
+.cells{display:flex;flex-wrap:wrap;gap:8px}
+.cell{width:48px;height:48px;border-radius:8px;border:1.5px solid var(--blue);background:none;color:var(--blue);font:600 16px Literata,serif;cursor:pointer;position:relative}
+.cell.done{background:var(--blue);color:var(--bg)}
+.cell.cur{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+@media(max-width:640px){.ph{grid-template-columns:1fr}}
+/* lesson */
+.lesson{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
+nav.days{font-size:15px;border-right:1px solid var(--rule);padding-right:16px}
+nav.days a{display:flex;gap:10px;padding:7px 8px;color:var(--ink);text-decoration:none;border-radius:6px;line-height:1.3}
+nav.days a span{color:var(--mut);width:2.2em;flex:none}
+nav.days a.on{background:var(--pan);color:var(--red);font-weight:600}
+nav.days a.done span{color:var(--blue)}
+nav.days p{margin:16px 8px 4px;font-weight:600;color:var(--blue);font-size:14px}
+@media(min-width:901px){nav.days{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+@media(max-width:900px){.lesson{grid-template-columns:1fr}nav.days{display:none}}
+.kicker{color:var(--red);font-weight:600;font-size:15px;margin-bottom:8px}
+.bnline{display:block;font-size:.86em;color:var(--mut);margin-top:6px;font-weight:400}
+h2 .bnline{font-size:.62em;color:var(--ink);opacity:.8}
+.goal{font-size:18px;border-left:3px solid var(--blue);padding:4px 0 4px 16px;margin:20px 0}
+ul.pts{padding:0;list-style:none;margin:0;display:grid;gap:14px}
+ul.pts li{padding-left:22px;position:relative}
+ul.pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--blue);border-radius:2px}
+ul.pts li b{font-weight:600}
+figure{margin:24px 0;background:var(--pan);border-radius:12px;padding:18px}
+figure svg{display:block;width:100%;height:auto;max-height:440px;color:var(--ink)}
+figcaption{font-size:15px;color:var(--mut);margin-top:10px}
+.cb{position:relative;margin:14px 0}
+pre{background:var(--code);color:#dfe7f2;border-radius:10px;padding:16px 18px;font:14px/1.6 "JetBrains Mono",Consolas,monospace;margin:0}
+pre .c{color:#7fa0c4}
+.copy{position:absolute;top:8px;right:8px;font:13px Literata,serif;background:#24344d;color:#fff;border:0;border-radius:6px;padding:6px 12px;min-height:32px;cursor:pointer}
+.lab{background:var(--pan);border-radius:12px;padding:6px 20px 18px;margin-top:28px}
+.lab h3{margin-top:16px}
+details{border-top:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details p{margin:8px 0 0}
+.warn{color:var(--red);font-size:15px;margin-top:10px}
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.terms li{border:1px solid var(--rule);border-radius:20px;padding:4px 12px;font-size:15px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;padding-top:20px;border-top:1px solid var(--rule)}
+.act button{font:inherit;font-size:16px;min-height:44px;padding:0 20px;border-radius:8px;border:1.5px solid var(--blue);background:none;color:var(--blue);cursor:pointer}
+.act button.pri{background:var(--blue);color:var(--bg)}
+.act .sp{flex:1}
+footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Cyber security in 30 days<span class="bnline bn" style="color:#fff;opacity:.85">৩০ দিনে সাইবার সিকিউরিটি</span></h1>
+    <p>A day-by-day course from first principles to professional practice. One lesson, one diagram, one lab and a quiz each day.<span class="bn" style="display:block;margin-top:4px">প্রাথমিক ধারণা থেকে পেশাদার দক্ষতা পর্যন্ত দিনভিত্তিক কোর্স। প্রতিদিন একটি পাঠ, একটি ডায়াগ্রাম, একটি ল্যাব ও কুইজ।</span></p>
+   </div>
+   <div class="seg" role="group" aria-label="Language">
+    <button id="l-en" data-l="en">English</button>
+    <button id="l-both" data-l="both">EN + বাংলা</button>
+    <button id="l-bn" data-l="bn" class="bn">বাংলা</button>
+   </div>
+  </div>
+  <div class="prog"><span id="pt">0 of 30 days done</span><div class="bar"><i id="pb"></i></div></div>
+ </div>
+</header>
+
+<section class="band" aria-label="Roadmap">
+ <div class="wrap"><div class="map" id="map"></div></div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap lesson">
+  <nav class="days" id="nav" aria-label="Days"></nav>
+  <article id="day"></article>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Practise attack techniques only on machines you own or have written permission to test. <span class="bn">শুধুমাত্র নিজের মেশিনে বা লিখিত অনুমতি থাকা সিস্টেমে আক্রমণ-কৌশল অনুশীলন করুন।</span></div></footer>
+
+<script src="days1.js"></script>
+<script src="days2.js"></script>
+<script src="days3.js"></script>
+<script>
+{
+const D=window.DAYS||[];
+const PH=[
+ {en:"Foundations",bn:"ভিত্তি",d:[1,8],s:{en:"Mindset, lab, OS and networks",bn:"মানসিকতা, ল্যাব, ওএস ও নেটওয়ার্ক"}},
+ {en:"Core security",bn:"মূল নিরাপত্তা",d:[9,16],s:{en:"Crypto, identity, threats, defence",bn:"ক্রিপ্টো, পরিচয়, হুমকি, প্রতিরক্ষা"}},
+ {en:"Offensive security",bn:"অফেন্সিভ সিকিউরিটি",d:[17,23],s:{en:"Recon to exploitation, in a lab",bn:"রিকন থেকে এক্সপ্লয়েট, ল্যাবে"}},
+ {en:"Defence and advanced",bn:"ডিফেন্স ও অ্যাডভান্সড",d:[24,30],s:{en:"SOC, IR, forensics, cloud, GRC",bn:"SOC, IR, ফরেনসিক, ক্লাউড, GRC"}}
+];
+let lang="both",cur=1,done=new Set();
+try{lang=localStorage.getItem("cs-lang")||"both";done=new Set(JSON.parse(localStorage.getItem("cs-done")||"[]"))}catch(e){}
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=o=>typeof o==="string"?o:(lang==="bn"?o.bn:o.en);
+// inline bilingual text (allows <b>,<code> markup authored in data)
+const T=o=>{if(typeof o==="string")return o;if(lang==="en")return o.en;if(lang==="bn")return `<span class="bn">${o.bn}</span>`;return `${o.en}<span class="bnline bn">${o.bn}</span>`};
+
+/* ---------- diagram helpers ---------- */
+const DEF=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="arh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--red)"/></marker></defs>`;
+function tx(o,x,y,a="middle",fs=13,col="currentColor",w=400){
+ if(typeof o==="string"||lang!=="both"){const t=pick(o);return `<text x="${x}" y="${y+4}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${col}" class="${lang==="bn"&&typeof o!=="string"?"bnt":""}">${esc(t)}</text>`}
+ return `<text x="${x}" y="${y-4}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${col}">${esc(o.en)}</text><text x="${x}" y="${y+13}" text-anchor="${a}" font-size="${fs-1.5}" fill="${col}" opacity=".78" class="bnt">${esc(o.bn)}</text>`}
+function box(x,y,w,h,o,hi){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--bg)" stroke="${hi?"var(--red)":"currentColor"}" stroke-width="${hi?2.2:1.3}"/>`+tx(o,x+w/2,y+h/2,"middle",13,hi?"var(--red)":"currentColor",600)}
+function line(x1,y1,x2,y2,hi,dash){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${hi?"var(--red)":"currentColor"}" stroke-width="1.4" ${dash?'stroke-dasharray="5 4"':""} marker-end="url(#${hi?"arh":"ar"})"/>`}
+function svg(w,h,body,label){return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}" font-family="Literata,'Noto Serif Bengali',serif">${DEF}${body}</svg>`}
+const G={
+ flow(s){const n=s.nodes.length,bw=s.bw||150,bh=60,gap=s.gap||96,W=n*bw+(n-1)*gap+20,H=bh+70;let b="";
+  s.nodes.forEach((o,i)=>{const x=10+i*(bw+gap);b+=box(x,40,bw,bh,o,o.hi);if(i<n-1){b+=line(x+bw+4,70,x+bw+gap-4,70,s.edges?.[i]?.hi);if(s.edges?.[i])b+=tx(s.edges[i],x+bw+gap/2,22,"middle",11.5)}});
+  return svg(W,H,b,pick(s.cap))},
+ stack(s){const n=s.items.length,rh=lang==="both"?50:40,W=640,H=n*(rh+8)+12;let b="";
+  s.items.forEach((it,i)=>{const y=6+i*(rh+8);b+=`<rect x="6" y="${y}" width="250" height="${rh}" rx="7" fill="${it.hi?"var(--red)":"var(--blue)"}" opacity="${it.hi?1:.12+(.5*(n-i)/n)}"/>`+tx(it.l,131,y+rh/2,"middle",13.5,"currentColor",600);if(it.r)b+=tx(it.r,276,y+rh/2,"start",12.5)});
+  return svg(W,H,b,pick(s.cap))},
+ triad(s){const W=560,H=380,p=[[280,60],[90,320],[470,320]];let b=`<polygon points="${p.map(q=>q.join(",")).join(" ")}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+  s.nodes.forEach((o,i)=>{b+=box(p[i][0]-80,p[i][1]-30,160,60,o)});b+=tx(s.center,280,225,"middle",15,"var(--red)",600);
+  if(s.notes)s.notes.forEach((o,i)=>{const q=[[280,110],[90,370],[470,370]][i];b+=tx(o,q[0],q[1]-(i?0:-0),"middle",11.5)});
+  return svg(W,H+10,b,pick(s.cap))},
+ cycle(s){const n=s.items.length,W=600,H=440,cx=300,cy=220,R=165,bw=150,bh=56;let b="";
+  const P=s.items.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [cx+R*Math.cos(a),cy+R*Math.sin(a)]});
+  P.forEach((p,i)=>{const q=P[(i+1)%n],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),k=(L/2-60)/L;const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;b+=line(mx-dx*k,my-dy*k,mx+dx*k,my+dy*k)});
+  P.forEach((p,i)=>{b+=box(p[0]-bw/2,p[1]-bh/2,bw,bh,s.items[i],s.items[i].hi)});
+  if(s.center)b+=tx(s.center,cx,cy,"middle",14,"var(--blue)",600);
+  return svg(W,H,b,pick(s.cap))},
+ seq(s){const a=s.actors.length,col=s.col||230,W=a*col,rh=lang==="both"?54:42,H=80+s.msgs.length*rh+20;let b="";
+  s.actors.forEach((o,i)=>{const x=col/2+i*col;b+=box(x-80,6,160,52,o)+`<line x1="${x}" y1="58" x2="${x}" y2="${H-6}" stroke="currentColor" stroke-dasharray="3 5" opacity=".5"/>`});
+  s.msgs.forEach((m,i)=>{const y=96+i*rh,x1=col/2+m.f*col,x2=col/2+m.t*col,dir=x2>x1?1:-1;b+=line(x1+dir*4,y,x2-dir*4,y,m.hi);b+=tx(m.l,(x1+x2)/2,y-(lang==="both"?20:12),"middle",12,m.hi?"var(--red)":"currentColor")});
+  return svg(W,H,b,pick(s.cap))}
+};
+
+/* ---------- rendering ---------- */
+function renderMap(){
+ $("map").innerHTML=PH.map(p=>{let c="";for(let d=p.d[0];d<=p.d[1];d++){const x=D[d-1];c+=`<button class="cell${done.has(d)?" done":""}${d===cur?" cur":""}" data-d="${d}" title="${x?esc(pick(x.title)):""}" aria-label="Day ${d}">${d}</button>`}
+  return `<div class="ph"><div><b>${T({en:p.en,bn:p.bn})}</b><small>${pick(p.s)} · ${lang==="bn"?"দিন":"Days"} ${p.d[0]}–${p.d[1]}</small></div><div class="cells">${c}</div></div>`}).join("");
+ const n=done.size;$("pt").textContent=lang==="bn"?`৩০ দিনের মধ্যে ${n.toLocaleString("bn-BD")} দিন সম্পন্ন`:`${n} of 30 days done`;$("pb").style.width=(n/30*100)+"%";
+ $("nav").innerHTML=PH.map(p=>`<p>${esc(pick(p))}</p>`+D.slice(p.d[0]-1,p.d[1]).map(x=>`<a href="#day-${x.n}" class="${x.n===cur?"on":""} ${done.has(x.n)?"done":""}"><span>${done.has(x.n)?"✓":x.n}</span>${esc(pick(x.title))}</a>`).join("")).join("");
+}
+function code(c){const h=esc(c).split("\n").map(l=>/^\s*#/.test(l)?`<span class="c">${l}</span>`:l).join("\n");return `<div class="cb"><button class="copy" data-copy>Copy</button><pre><code>${h}</code></pre></div>`}
+function renderDay(){
+ const x=D[cur-1];if(!x){$("day").innerHTML="<p>Loading…</p>";return}
+ const ph=PH.find(p=>cur>=p.d[0]&&cur<=p.d[1]);const L=(en,bn)=>T({en,bn});
+ let h=`<div class="kicker">${lang==="bn"?"দিন":"Day"} ${x.n} · ${esc(pick(ph))}</div><h2>${T(x.title)}</h2><div class="goal">${T(x.goal)}</div>`;
+ h+=`<h3>${L("Key ideas","মূল ধারণা")}</h3><ul class="pts">${x.pts.map(p=>`<li>${T(p)}</li>`).join("")}</ul>`;
+ if(x.dia){const s=x.dia;h+=`<figure><div class="scroll">${G[s.t](s)}</div><figcaption>${T(s.cap)}</figcaption></figure>`}
+ if(x.cmd){h+=`<h3>${L(x.cmdT?.en||"Try it","চেষ্টা করুন")}</h3>${code(x.cmd)}`}
+ if(x.terms){h+=`<h3>${L("Terms to know","জরুরি শব্দ")}</h3><ul class="terms">${x.terms.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`}
+ h+=`<div class="lab"><h3>${L("Hands-on task","হাতে-কলমে কাজ")}</h3><div>${T(x.lab)}</div>${x.n>=17&&x.n<=23?`<div class="warn">${L("Run this only against your own lab machines.","শুধু নিজের ল্যাব মেশিনে চালাবেন।")}</div>`:""}</div>`;
+ h+=`<h3>${L("Check yourself","নিজেকে যাচাই করুন")}</h3>${x.quiz.map(q=>`<details><summary>${T(q.q)}</summary><p>${T(q.a)}</p></details>`).join("")}`;
+ h+=`<div class="act">${cur>1?`<button id="prev">← ${lang==="bn"?"আগের দিন":"Previous day"}</button>`:""}<span class="sp"></span><button id="mark" class="${done.has(cur)?"":"pri"}">${done.has(cur)?(lang==="bn"?"সম্পন্ন ✓":"Completed ✓"):(lang==="bn"?"সম্পন্ন হিসেবে চিহ্নিত করুন":"Mark day complete")}</button>${cur<30?`<button id="next" class="pri">${lang==="bn"?"পরের দিন":"Next day"} →</button>`:""}</div>`;
+ $("day").innerHTML=h;
+}
+function save(){try{localStorage.setItem("cs-lang",lang);localStorage.setItem("cs-done",JSON.stringify([...done]))}catch(e){}}
+function render(){document.documentElement.dataset.lang=lang;document.documentElement.lang=lang==="bn"?"bn":"en";document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));document.querySelectorAll("header .bn,footer .bn").forEach(e=>e.style.display=lang==="en"?"none":"");renderMap();renderDay()}
+function go(d,scroll){cur=Math.min(30,Math.max(1,d));if(location.hash!=="#day-"+cur)history.replaceState(null,"","#day-"+cur);render();if(scroll)$("day").scrollIntoView({block:"start"})}
+function fromHash(){const m=location.hash.match(/^#day-(\d+)$/);return m?+m[1]:1}
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){lang=b.dataset.l;save();render()}});
+$("map").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b)go(+b.dataset.d,true)});
+$("day").addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.id==="prev")go(cur-1,true);else if(t.id==="next")go(cur+1,true);
+ else if(t.id==="mark"){done.has(cur)?done.delete(cur):done.add(cur);save();render()}
+ else if(t.hasAttribute("data-copy")){navigator.clipboard?.writeText(t.nextElementSibling.textContent).then(()=>{t.textContent="Copied";setTimeout(()=>t.textContent="Copy",1500)}).catch(()=>{t.textContent="Select and copy"})}
+});
+addEventListener("hashchange",()=>{const d=fromHash();if(d!==cur)go(d,true)});
+addEventListener("claude:export",e=>e.detail.setRows("#day",D.map(x=>({Day:x.n,Title:x.title.en,"শিরোনাম":x.title.bn,Goal:x.goal.en,Lab:x.lab.en.replace(/<[^>]+>/g,""),Completed:done.has(x.n)?"Yes":"No"}))));
+cur=fromHash();render();
+}
+</script>
+</body>
+</html>
