@@ -6,6 +6,8 @@ Each day has key ideas, a diagram, commands to try, a hands-on lab task and a sh
 প্রাথমিক থেকে অ্যাডভান্সড পর্যন্ত দিনভিত্তিক সাইবার সিকিউরিটি কোর্স, **ইংরেজি ও বাংলায়**।
 প্রতিদিন মূল ধারণা, ডায়াগ্রাম, কমান্ড, হাতে-কলমে ল্যাব ও কুইজ আছে।
 
+**▶ Live site · লাইভ সাইট: https://nazimfeni.github.io/cyber-security-60-days/**
+
 ## Syllabus · সিলেবাস
 
 | Phase | Days | Topics |
