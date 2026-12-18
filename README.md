@@ -1,4 +1,4 @@
-# Cyber Security in 30 Days · ৩০ দিনে সাইবার সিকিউরিটি
+# Cyber Security in 60 Days · ৬০ দিনে সাইবার সিকিউরিটি
 
 A day-by-day cyber security course from beginner to advanced, in **English and Bangla**.
 Each day has key ideas, a diagram, commands to try, a hands-on lab task and a short quiz.
@@ -14,6 +14,12 @@ Each day has key ideas, a diagram, commands to try, a hands-on lab task and a sh
 | Core security · মূল নিরাপত্তা | 9–16 | Cryptography, TLS, MFA, malware and kill chain, phishing, firewalls, Wireshark, HTTP |
 | Offensive security · অফেন্সিভ | 17–23 | OSINT, Nmap, vulnerability assessment, SQLi, XSS/OWASP Top 10, Metasploit, privesc |
 | Defence and advanced · ডিফেন্স ও অ্যাডভান্সড | 24–30 | SIEM/SOC, incident response, forensics, malware analysis, cloud, DevSecOps, GRC and careers |
+| Active Directory and enterprise · AD | 31–38 | AD fundamentals, BloodHound, Kerberoasting, lateral movement, delegation, ADCS, hardening |
+| Exploit dev and reverse engineering · এক্সপ্লয়েট | 39–44 | Assembly and memory, stack overflows, mitigations and ROP, fuzzing, Ghidra, payloads and detection |
+| Advanced web, cloud and mobile · অ্যাডভান্সড | 45–50 | SSRF/deserialization/SSTI, API and JWT, AWS, Azure/Entra ID, Android, containers and Kubernetes |
+| Operations and specialisations · অপারেশনস | 51–60 | Red/purple team, threat intel, wireless, OT/ICS, IoT, AI/LLM, advanced DFIR, reporting, career |
+
+> The advanced track (Days 31–60) teaches offensive techniques for **authorised testing and defence only**. Every lab uses your own machines, deliberately vulnerable targets, or systems you have written permission to test.
 
 ## Use it · ব্যবহার
 

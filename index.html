@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cyber security in 30 days</title>
-<meta name="claude:search" content="A 30-day cyber security course from beginner to advanced, written in English and Bangla side by side. Each day has a lesson, a labelled diagram, commands to try in a safe lab, a hands-on task and a short quiz. A clickable roadmap tracks finished days, like a study planner or bootcamp syllabus.">
+<title>Cyber security in 60 days</title>
+<meta name="claude:search" content="A 60-day cyber security course, from beginner foundations through offensive and defensive skills to advanced specialisations, written in English and Bangla side by side. Each day has a lesson, a labelled diagram, commands to try in a safe lab, a hands-on task and a short quiz. A clickable roadmap tracks finished days, like a study planner or bootcamp syllabus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Serif+Bengali:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -87,7 +87,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
  <div class="wrap">
   <div class="top">
    <div>
-    <h1>Cyber security in 30 days<span class="bnline bn" style="color:#fff;opacity:.85">৩০ দিনে সাইবার সিকিউরিটি</span></h1>
+    <h1>Cyber security in 60 days<span class="bnline bn" style="color:#fff;opacity:.85">৬০ দিনে সাইবার সিকিউরিটি</span></h1>
     <p>A day-by-day course from first principles to professional practice. One lesson, one diagram, one lab and a quiz each day.<span class="bn" style="display:block;margin-top:4px">প্রাথমিক ধারণা থেকে পেশাদার দক্ষতা পর্যন্ত দিনভিত্তিক কোর্স। প্রতিদিন একটি পাঠ, একটি ডায়াগ্রাম, একটি ল্যাব ও কুইজ।</span></p>
    </div>
    <div class="seg" role="group" aria-label="Language">
@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
     <button id="l-bn" data-l="bn" class="bn">বাংলা</button>
    </div>
   </div>
-  <div class="prog"><span id="pt">0 of 30 days done</span><div class="bar"><i id="pb"></i></div></div>
+  <div class="prog"><span id="pt">0 of 60 days done</span><div class="bar"><i id="pb"></i></div></div>
  </div>
 </header>
 
@@ -116,6 +116,9 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
 <script src="days1.js"></script>
 <script src="days2.js"></script>
 <script src="days3.js"></script>
+<script src="days4.js"></script>
+<script src="days5.js"></script>
+<script src="days6.js"></script>
 <script>
 {
 const D=window.DAYS||[];
@@ -123,7 +126,11 @@ const PH=[
  {en:"Foundations",bn:"ভিত্তি",d:[1,8],s:{en:"Mindset, lab, OS and networks",bn:"মানসিকতা, ল্যাব, ওএস ও নেটওয়ার্ক"}},
  {en:"Core security",bn:"মূল নিরাপত্তা",d:[9,16],s:{en:"Crypto, identity, threats, defence",bn:"ক্রিপ্টো, পরিচয়, হুমকি, প্রতিরক্ষা"}},
  {en:"Offensive security",bn:"অফেন্সিভ সিকিউরিটি",d:[17,23],s:{en:"Recon to exploitation, in a lab",bn:"রিকন থেকে এক্সপ্লয়েট, ল্যাবে"}},
- {en:"Defence and advanced",bn:"ডিফেন্স ও অ্যাডভান্সড",d:[24,30],s:{en:"SOC, IR, forensics, cloud, GRC",bn:"SOC, IR, ফরেনসিক, ক্লাউড, GRC"}}
+ {en:"Defence and advanced",bn:"ডিফেন্স ও অ্যাডভান্সড",d:[24,30],s:{en:"SOC, IR, forensics, cloud, GRC",bn:"SOC, IR, ফরেনসিক, ক্লাউড, GRC"}},
+ {en:"Active Directory and enterprise",bn:"অ্যাক্টিভ ডিরেক্টরি ও এন্টারপ্রাইজ",d:[31,38],s:{en:"AD attacks and hardening",bn:"AD আক্রমণ ও হার্ডেনিং"}},
+ {en:"Exploit dev and reverse engineering",bn:"এক্সপ্লয়েট ডেভ ও রিভার্স ইঞ্জিনিয়ারিং",d:[39,44],s:{en:"Memory, overflows, ROP, fuzzing, RE",bn:"মেমোরি, ওভারফ্লো, ROP, ফাজিং, RE"}},
+ {en:"Advanced web, cloud and mobile",bn:"অ্যাডভান্সড ওয়েব, ক্লাউড ও মোবাইল",d:[45,50],s:{en:"SSRF, API, AWS, Azure, mobile, containers",bn:"SSRF, API, AWS, Azure, মোবাইল, কন্টেইনার"}},
+ {en:"Operations and specialisations",bn:"অপারেশনস ও বিশেষায়ন",d:[51,60],s:{en:"Red/purple team, CTI, OT, IoT, AI, DFIR, career",bn:"রেড/পার্পল টিম, CTI, OT, IoT, AI, DFIR, ক্যারিয়ার"}}
 ];
 let lang="both",cur=1,done=new Set();
 try{lang=localStorage.getItem("cs-lang")||"both";done=new Set(JSON.parse(localStorage.getItem("cs-done")||"[]"))}catch(e){}
@@ -168,7 +175,7 @@ const G={
 function renderMap(){
  $("map").innerHTML=PH.map(p=>{let c="";for(let d=p.d[0];d<=p.d[1];d++){const x=D[d-1];c+=`<button class="cell${done.has(d)?" done":""}${d===cur?" cur":""}" data-d="${d}" title="${x?esc(pick(x.title)):""}" aria-label="Day ${d}">${d}</button>`}
   return `<div class="ph"><div><b>${T({en:p.en,bn:p.bn})}</b><small>${pick(p.s)} · ${lang==="bn"?"দিন":"Days"} ${p.d[0]}–${p.d[1]}</small></div><div class="cells">${c}</div></div>`}).join("");
- const n=done.size;$("pt").textContent=lang==="bn"?`৩০ দিনের মধ্যে ${n.toLocaleString("bn-BD")} দিন সম্পন্ন`:`${n} of 30 days done`;$("pb").style.width=(n/30*100)+"%";
+ const n=done.size;$("pt").textContent=lang==="bn"?`৬০ দিনের মধ্যে ${n.toLocaleString("bn-BD")} দিন সম্পন্ন`:`${n} of 60 days done`;$("pb").style.width=(n/60*100)+"%";
  $("nav").innerHTML=PH.map(p=>`<p>${esc(pick(p))}</p>`+D.slice(p.d[0]-1,p.d[1]).map(x=>`<a href="#day-${x.n}" class="${x.n===cur?"on":""} ${done.has(x.n)?"done":""}"><span>${done.has(x.n)?"✓":x.n}</span>${esc(pick(x.title))}</a>`).join("")).join("");
 }
 function code(c){const h=esc(c).split("\n").map(l=>/^\s*#/.test(l)?`<span class="c">${l}</span>`:l).join("\n");return `<div class="cb"><button class="copy" data-copy>Copy</button><pre><code>${h}</code></pre></div>`}
@@ -180,14 +187,14 @@ function renderDay(){
  if(x.dia){const s=x.dia;h+=`<figure><div class="scroll">${G[s.t](s)}</div><figcaption>${T(s.cap)}</figcaption></figure>`}
  if(x.cmd){h+=`<h3>${L(x.cmdT?.en||"Try it","চেষ্টা করুন")}</h3>${code(x.cmd)}`}
  if(x.terms){h+=`<h3>${L("Terms to know","জরুরি শব্দ")}</h3><ul class="terms">${x.terms.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`}
- h+=`<div class="lab"><h3>${L("Hands-on task","হাতে-কলমে কাজ")}</h3><div>${T(x.lab)}</div>${x.n>=17&&x.n<=23?`<div class="warn">${L("Run this only against your own lab machines.","শুধু নিজের ল্যাব মেশিনে চালাবেন।")}</div>`:""}</div>`;
+ h+=`<div class="lab"><h3>${L("Hands-on task","হাতে-কলমে কাজ")}</h3><div>${T(x.lab)}</div>${(x.n>=17&&x.n<=23)||(x.n>=31&&x.n<=51)||x.n===54||x.n===56?`<div class="warn">${L("Run this only against your own lab machines or systems you have written permission to test.","শুধু নিজের ল্যাব মেশিনে বা লিখিত অনুমতি থাকা সিস্টেমে চালাবেন।")}</div>`:""}</div>`;
  h+=`<h3>${L("Check yourself","নিজেকে যাচাই করুন")}</h3>${x.quiz.map(q=>`<details><summary>${T(q.q)}</summary><p>${T(q.a)}</p></details>`).join("")}`;
- h+=`<div class="act">${cur>1?`<button id="prev">← ${lang==="bn"?"আগের দিন":"Previous day"}</button>`:""}<span class="sp"></span><button id="mark" class="${done.has(cur)?"":"pri"}">${done.has(cur)?(lang==="bn"?"সম্পন্ন ✓":"Completed ✓"):(lang==="bn"?"সম্পন্ন হিসেবে চিহ্নিত করুন":"Mark day complete")}</button>${cur<30?`<button id="next" class="pri">${lang==="bn"?"পরের দিন":"Next day"} →</button>`:""}</div>`;
+ h+=`<div class="act">${cur>1?`<button id="prev">← ${lang==="bn"?"আগের দিন":"Previous day"}</button>`:""}<span class="sp"></span><button id="mark" class="${done.has(cur)?"":"pri"}">${done.has(cur)?(lang==="bn"?"সম্পন্ন ✓":"Completed ✓"):(lang==="bn"?"সম্পন্ন হিসেবে চিহ্নিত করুন":"Mark day complete")}</button>${cur<60?`<button id="next" class="pri">${lang==="bn"?"পরের দিন":"Next day"} →</button>`:""}</div>`;
  $("day").innerHTML=h;
 }
 function save(){try{localStorage.setItem("cs-lang",lang);localStorage.setItem("cs-done",JSON.stringify([...done]))}catch(e){}}
 function render(){document.documentElement.dataset.lang=lang;document.documentElement.lang=lang==="bn"?"bn":"en";document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));document.querySelectorAll("header .bn,footer .bn").forEach(e=>e.style.display=lang==="en"?"none":"");renderMap();renderDay()}
-function go(d,scroll){cur=Math.min(30,Math.max(1,d));if(location.hash!=="#day-"+cur)history.replaceState(null,"","#day-"+cur);render();if(scroll)$("day").scrollIntoView({block:"start"})}
+function go(d,scroll){cur=Math.min(60,Math.max(1,d));if(location.hash!=="#day-"+cur)history.replaceState(null,"","#day-"+cur);render();if(scroll)$("day").scrollIntoView({block:"start"})}
 function fromHash(){const m=location.hash.match(/^#day-(\d+)$/);return m?+m[1]:1}
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){lang=b.dataset.l;save();render()}});
 $("map").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b)go(+b.dataset.d,true)});
