@@ -44,6 +44,11 @@ Lessons live in six files, ten days each: `days1.js` (1–10), `days2.js` (11–
 `days3.js` (21–30), `days4.js` (31–40), `days5.js` (41–50) and `days6.js` (51–60).
 Each day is one object with `en` and `bn` text for every field.
 
+Each day also opens with a short story episode. The stories live in `stories1.js` (1–20),
+`stories2.js` (21–40) and `stories3.js` (41–60). Each line is `[speaker, English, Bangla]`,
+where the speaker is `n` (narrator), `R` (Rafi), `N` (Nila Apa), `K` (Kalo Biral) or `T` (Tuntun).
+`easy` holds the one-line "simple version" shown under the story.
+
 ## Legal · আইনি সতর্কতা
 
 Practise attack techniques only on machines you own or have written permission to test.

@@ -43,6 +43,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .bkp #bkmsg{margin:10px 0 0;font-size:15px;min-height:1.4em}
 .bkp .hint{font-size:14px;opacity:.85;margin:6px 0 0}
 .bkp .hint .bn{display:block}
+header p>.bn{display:block}
 /* roadmap */
 .map{display:grid;gap:14px}
 .ph{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr);gap:8px 20px;align-items:center;border-top:1px solid var(--rule);padding-top:14px}
@@ -90,6 +91,33 @@ details p{margin:8px 0 0}
 .act button.pri{background:var(--blue);color:var(--bg)}
 .act .sp{flex:1}
 footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
+/* story mode */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+.cast>div{display:flex;gap:12px;align-items:center;background:var(--pan);border-radius:14px;padding:12px 14px}
+.cast p{margin:0;font-size:15px;line-height:1.4;color:var(--mut)}.cast b{display:block;color:var(--ink);font-size:16px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;line-height:1}
+.av.R{background:light-dark(#dcecff,#1d3550)}.av.N{background:light-dark(#e3f6e8,#1b3a26)}.av.K{background:light-dark(#2b2b2b,#000);box-shadow:0 0 0 2px var(--red)}.av.T{background:light-dark(#fde8f1,#4a2033)}
+.story{margin:22px 0 8px;border:2px solid var(--blue);border-radius:16px;padding:18px clamp(12px,3vw,24px) 20px;background:linear-gradient(180deg,var(--pan),transparent 140px)}
+.ep{font-size:14px;font-weight:600;color:var(--blue);letter-spacing:.02em}
+.ep b{display:block;font-size:22px;color:var(--ink);margin-top:4px;line-height:1.2}
+.ep b .bnline{font-size:.75em}
+.chat{display:grid;gap:12px;margin-top:16px}
+.line{display:flex;gap:10px;align-items:flex-end;max-width:min(640px,92%)}
+.line.me{flex-direction:row-reverse;margin-left:auto}
+.bub{border-radius:16px 16px 16px 4px;padding:10px 14px;background:var(--bg);border:1px solid var(--rule);font-size:16px;line-height:1.5}
+.line.me .bub{border-radius:16px 16px 4px 16px;background:light-dark(#dcecff,#1d3550);border-color:transparent}
+.line.K .bub{background:light-dark(#22252b,#05070a);color:#f1f1f1;border-color:var(--red)}
+.line.K .bub .bnline{color:#c9ccd2}
+.bub small{display:block;font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.line.K .bub small{color:#ff8a92}
+.nar{font-style:italic;color:var(--mut);text-align:center;font-size:15px;max-width:600px;margin:4px auto}
+.nar .bnline{font-style:normal}
+.easy{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:light-dark(#fff6d6,#3a3112);border-radius:12px;padding:12px 16px}
+.easy span.i{font-size:24px;line-height:1.2}
+.easy b{display:block;font-size:14px;color:light-dark(#7a5a00,#f5d36b)}
+.real{display:flex;align-items:center;gap:12px;margin:30px 0 0;color:var(--mut);font-size:14px;font-weight:600}
+.real::before,.real::after{content:"";flex:1;border-top:1px dashed var(--rule)}
+@media(prefers-reduced-motion:no-preference){.chat .line,.chat .nar{animation:pop .35s both}@keyframes pop{from{opacity:0;transform:translateY(6px)}}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
 </style>
 </head>
@@ -99,7 +127,7 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
   <div class="top">
    <div>
     <h1>Cyber security in 60 days<span class="bnline bn" style="color:#fff;opacity:.85">৬০ দিনে সাইবার সিকিউরিটি</span></h1>
-    <p>A day-by-day course from first principles to professional practice. One lesson, one diagram, one lab and a quiz each day.<span class="bn" style="display:block;margin-top:4px">প্রাথমিক ধারণা থেকে পেশাদার দক্ষতা পর্যন্ত দিনভিত্তিক কোর্স। প্রতিদিন একটি পাঠ, একটি ডায়াগ্রাম, একটি ল্যাব ও কুইজ।</span></p>
+    <p>Learn cyber security through a story. Follow Rafi, a young tea-shop owner, as he fights a hacker gang called Kalo Biral, one simple episode a day.<span class="bn" style="display:block;margin-top:4px">গল্পে গল্পে সাইবার সিকিউরিটি শিখুন। চায়ের দোকানের মালিক রাফির সাথে চলুন, যে ‘কালো বিড়াল’ নামের হ্যাকার দলের বিরুদ্ধে লড়ছে, প্রতিদিন একটা সহজ পর্ব।</span></p>
    </div>
    <div class="seg" role="group" aria-label="Language">
     <button id="l-en" data-l="en">English</button>
@@ -122,6 +150,10 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
  </div>
 </header>
 
+<section class="band" aria-label="Characters" style="padding-bottom:0">
+ <div class="wrap"><h3 id="castH" style="margin-top:0"></h3><div class="cast" id="cast"></div></div>
+</section>
+
 <section class="band" aria-label="Roadmap">
  <div class="wrap"><div class="map" id="map"></div></div>
 </section>
@@ -141,9 +173,18 @@ footer{border-top:1px solid var(--rule);color:var(--mut);font-size:15px}
 <script src="days4.js"></script>
 <script src="days5.js"></script>
 <script src="days6.js"></script>
+<script src="stories1.js"></script>
+<script src="stories2.js"></script>
+<script src="stories3.js"></script>
 <script>
 {
-const D=window.DAYS||[];
+const D=window.DAYS||[],S=window.STORY||{};
+const CAST={
+ R:{e:"🧑",en:"Rafi",bn:"রাফি",d:{en:"Runs the Cha Ghar online tea shop. Knows nothing about security yet. That's you.",bn:"‘চা ঘর’ অনলাইন চায়ের দোকান চালায়। নিরাপত্তা নিয়ে এখনো কিছুই জানে না। অনেকটা আপনার মতো।"}},
+ N:{e:"👩‍💻",en:"Nila Apa",bn:"নীলা আপা",d:{en:"Security engineer and Rafi's mentor. Explains everything with everyday examples.",bn:"সিকিউরিটি ইঞ্জিনিয়ার, রাফির মেন্টর। সবকিছু রোজকার উদাহরণ দিয়ে বোঝান।"}},
+ K:{e:"😼",en:"Kalo Biral",bn:"কালো বিড়াল",d:{en:"A hacker gang. Always looking for one careless mistake. Meow.",bn:"একটা হ্যাকার দল। সবসময় একটা অসতর্ক ভুলের খোঁজে। মিয়াও।"}},
+ T:{e:"👧",en:"Tuntun",bn:"টুনটুন",d:{en:"Rafi's little sister. Asks the questions everyone is afraid to ask.",bn:"রাফির ছোট বোন। এমন প্রশ্ন করে যা সবাই করতে ভয় পায়।"}}
+};
 const PH=[
  {en:"Foundations",bn:"ভিত্তি",d:[1,8],s:{en:"Mindset, lab, OS and networks",bn:"মানসিকতা, ল্যাব, ওএস ও নেটওয়ার্ক"}},
  {en:"Core security",bn:"মূল নিরাপত্তা",d:[9,16],s:{en:"Crypto, identity, threats, defence",bn:"ক্রিপ্টো, পরিচয়, হুমকি, প্রতিরক্ষা"}},
@@ -201,10 +242,23 @@ function renderMap(){
  $("nav").innerHTML=PH.map(p=>`<p>${esc(pick(p))}</p>`+D.slice(p.d[0]-1,p.d[1]).map(x=>`<a href="#day-${x.n}" class="${x.n===cur?"on":""} ${done.has(x.n)?"done":""}"><span>${done.has(x.n)?"✓":x.n}</span>${esc(pick(x.title))}</a>`).join("")).join("");
 }
 function code(c){const h=esc(c).split("\n").map(l=>/^\s*#/.test(l)?`<span class="c">${l}</span>`:l).join("\n");return `<div class="cb"><button class="copy" data-copy>Copy</button><pre><code>${h}</code></pre></div>`}
+function renderCast(){
+ $("castH").innerHTML=T({en:"Meet the cast",bn:"চরিত্রদের সাথে পরিচয়"});
+ $("cast").innerHTML=Object.entries(CAST).map(([k,c])=>`<div><span class="av ${k}" aria-hidden="true">${c.e}</span><p><b>${esc(pick(c))}</b>${pick(c.d)}</p></div>`).join("");
+}
+function renderStory(n){
+ const st=S[n];if(!st)return "";
+ const lines=st.s.map(([w,en,bn])=>{const o={en,bn};
+  if(w==="n")return `<p class="nar">${T(o)}</p>`;
+  const c=CAST[w];return `<div class="line ${w}${w==="R"?" me":""}"><span class="av ${w}" aria-hidden="true">${c.e}</span><div class="bub"><small>${esc(pick(c))}</small>${T(o)}</div></div>`}).join("");
+ return `<section class="story" aria-label="Story"><div class="ep">${lang==="bn"?"পর্ব":"Episode"} ${n}<b>${T(st.ep)}</b></div><div class="chat">${lines}</div>`+
+  `<div class="easy"><span class="i" aria-hidden="true">💡</span><div><b>${lang==="bn"?"সহজ কথায়":lang==="en"?"The simple version":"The simple version · সহজ কথায়"}</b>${T(st.easy)}</div></div></section>`+
+  `<div class="real">${lang==="bn"?"এবার আসল পাঠ":lang==="en"?"Now the real lesson":"Now the real lesson · এবার আসল পাঠ"}</div>`;
+}
 function renderDay(){
  const x=D[cur-1];if(!x){$("day").innerHTML="<p>Loading…</p>";return}
  const ph=PH.find(p=>cur>=p.d[0]&&cur<=p.d[1]);const L=(en,bn)=>T({en,bn});
- let h=`<div class="kicker">${lang==="bn"?"দিন":"Day"} ${x.n} · ${esc(pick(ph))}</div><h2>${T(x.title)}</h2><div class="goal">${T(x.goal)}</div>`;
+ let h=`<div class="kicker">${lang==="bn"?"দিন":"Day"} ${x.n} · ${esc(pick(ph))}</div><h2>${T(x.title)}</h2>${renderStory(x.n)}<div class="goal">${T(x.goal)}</div>`;
  h+=`<h3>${L("Key ideas","মূল ধারণা")}</h3><ul class="pts">${x.pts.map(p=>`<li>${T(p)}</li>`).join("")}</ul>`;
  if(x.dia){const s=x.dia;h+=`<figure><div class="scroll">${G[s.t](s)}</div><figcaption>${T(s.cap)}</figcaption></figure>`}
  if(x.cmd){h+=`<h3>${L(x.cmdT?.en||"Try it","চেষ্টা করুন")}</h3>${code(x.cmd)}`}
@@ -219,7 +273,7 @@ function enc(){let m=0n;for(const d of done)m|=1n<<BigInt(d-1);return "CS60-"+m.
 function dec(s){const m=String(s).trim().toUpperCase().replace(/\s+/g,"").match(/^CS60-([0-9A-Z]+)$/);if(!m)return null;let v=0n;for(const c of m[1])v=v*36n+BigInt(parseInt(c,36));const r=[];for(let i=0;i<60;i++)if((v>>BigInt(i))&1n)r.push(i+1);return r}
 function bkMsg(en,bn){$("bkmsg").textContent=lang==="bn"?bn:lang==="en"?en:en+" · "+bn}
 function save(){try{localStorage.setItem("cs-lang",lang);localStorage.setItem("cs-done",JSON.stringify([...done]))}catch(e){}}
-function render(){document.documentElement.dataset.lang=lang;document.documentElement.lang=lang==="bn"?"bn":"en";document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));document.querySelectorAll("header .bn,footer .bn").forEach(e=>e.style.display=lang==="en"?"none":"");renderMap();renderDay()}
+function render(){document.documentElement.dataset.lang=lang;document.documentElement.lang=lang==="bn"?"bn":"en";document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));document.querySelectorAll("header .bn,footer .bn").forEach(e=>e.style.display=lang==="en"?"none":"");renderCast();renderMap();renderDay()}
 function go(d,scroll){cur=Math.min(60,Math.max(1,d));if(location.hash!=="#day-"+cur)history.replaceState(null,"","#day-"+cur);render();if(scroll)$("day").scrollIntoView({block:"start"})}
 function fromHash(){const m=location.hash.match(/^#day-(\d+)$/);return m?+m[1]:1}
 document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(b){lang=b.dataset.l;save();render()}});
